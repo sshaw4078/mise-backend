@@ -1,5 +1,5 @@
 {
-  "name": "foobar",
+  "name": "mise-backend",
   "type": "module",
   "imports": {
     "#*": "./*.js"
@@ -8,7 +8,7 @@
     "start": "node --env-file=.env server.js",
     "dev": "node --watch --env-file=.env server.js",
     "test": "vitest",
-    "db:schema": "psql -d foobar -f db/schema.sql",
+    "db:schema": "psql -U postgres -d mise -f db/schema.sql",
     "db:seed": "node --env-file=.env db/seed.js",
     "db:reset": "npm run db:schema && npm run db:seed"
   },
@@ -25,5 +25,9 @@
   },
   "devDependencies": {
     "vitest": "^3.1.3"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true,
+    "esbuild@0.25.4": true
   }
 }
