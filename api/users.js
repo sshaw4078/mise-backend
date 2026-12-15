@@ -4,7 +4,9 @@ export default router;
 
 import { createUser, getUserByUsernameAndPassword } from "#db/queries/users";
 import requireBody from "#middleware/requireBody";
+import requireUser from "#middleware/requireUser";
 import { createToken } from "#utils/jwt";
+
 
 router
   .route("/register")
@@ -16,6 +18,7 @@ router
     res.status(201).send(token);
   });
 
+
 router
   .route("/login")
   .post(requireBody(["username", "password"]), async (req, res) => {
@@ -26,3 +29,9 @@ router
     const token = await createToken({ id: user.id });
     res.send(token);
   });
+
+
+router.route("/me").get(requireUser, (req, res) => {
+  const { id, username } = req.user;
+  res.send({ id, username });
+});
