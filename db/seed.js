@@ -1,5 +1,6 @@
 import db from "#db/client";
 import { createUser } from "#db/queries/users";
+import { findOrCreateIngredient } from "#db/queries/ingredients";
 
 const USERS = [
   { username: "demo", password: "password123" },
@@ -303,19 +304,6 @@ async function createTags(names) {
     tagIdsByName[name] = tag.id;
   }
   return tagIdsByName;
-}
-
-async function findOrCreateIngredient(name) {
-  const sql = `
-    INSERT INTO ingredients (name)
-    VALUES ($1)
-    ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
-    RETURNING id
-  `;
-  const {
-    rows: [ingredient],
-  } = await db.query(sql, [name]);
-  return ingredient.id;
 }
 
 async function createSeedRecipe(userId, recipe, tagIdsByName) {
