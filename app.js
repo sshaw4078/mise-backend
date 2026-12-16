@@ -3,6 +3,10 @@ const app = express();
 export default app;
 
 import usersRouter from "#api/users";
+import recipesRouter from "#api/recipes";
+import ingredientsRouter from "#api/ingredients";
+import tagsRouter from "#api/tags";
+import meRouter from "#api/me";
 import getUserFromToken from "#middleware/getUserFromToken";
 import handlePostgresErrors from "#middleware/handlePostgresErrors";
 import cors from "cors";
@@ -20,6 +24,10 @@ app.use(getUserFromToken);
 app.get("/", (req, res) => res.send("Hello, World!"));
 
 app.use("/users", usersRouter);
+app.use("/recipes", recipesRouter);
+app.use("/ingredients", ingredientsRouter);
+app.use("/tags", tagsRouter);
+app.use("/me", meRouter);
 
 app.use(handlePostgresErrors);
 app.use((err, req, res, next) => {
